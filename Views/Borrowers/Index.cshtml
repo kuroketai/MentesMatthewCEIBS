@@ -1,0 +1,29 @@
+@model IEnumerable<InventoryMvcApp.Models.Borrower>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Registered Borrowers</h2>
+    <a asp-action="Create" class="btn btn-primary">+ Add Borrower</a>
+</div>
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-dark">
+                <tr><th>ID</th><th>Full Name</th><th>ID Number</th><th>Total Records</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+            @foreach (var b in Model)
+            {
+                <tr>
+                    <td>@b.Id</td>
+                    <td>@b.FullName</td>
+                    <td>@b.IdNumber</td>
+                    <td><span class="badge bg-secondary">@b.BorrowRecords.Count</span></td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@b.Id" class="btn btn-sm btn-warning">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@b.Id" class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
